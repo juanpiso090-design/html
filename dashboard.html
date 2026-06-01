@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXTRACK - Panel de Control</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#F8F9FA] text-[#1E293B] font-sans min-h-screen flex flex-col">
+
+    <header class="bg-[#1E293B] text-white px-6 py-4 flex items-center justify-between shadow-md">
+        <div class="flex items-center space-x-2">
+            <span class="text-[#00A8FF] text-2xl font-black">[N]</span>
+            <span class="text-lg font-bold tracking-wider">NEXTRACK</span>
+        </div>
+        <div class="flex items-center space-x-4 text-sm">
+            <span class="hidden sm:inline bg-slate-700 px-3 py-1 rounded text-gray-300">Zona: Bodega Central</span>
+            <span class="font-semibold text-gray-200">Rol: <span id="rolVisual" class="font-bold">Cargando...</span></span>
+            <button onclick="window.location.href='login.html';" class="text-red-400 hover:text-red-300 font-medium underline transition-all cursor-pointer">
+                Salir
+            </button>
+        </div>
+    </header>
+
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-4 gap-6 p-6">
+        
+        <aside class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 space-y-2 lg:col-span-1 h-fit">
+            <p class="text-xs font-bold text-gray-400 px-3 uppercase tracking-wider mb-2">Módulos Básicos</p>
+            <button onclick="mostrarSeccion('seccionHome')" class="w-full text-left px-3 py-2.5 font-medium text-gray-600 hover:bg-gray-50 rounded-lg cursor-pointer">📦 Dashboard Stock</button>
+            <button onclick="mostrarSeccion('seccionInventario')" class="w-full text-left px-3 py-2.5 font-medium text-gray-600 hover:bg-gray-50 rounded-lg cursor-pointer">📋 Listar Inventario</button>
+            <button onclick="mostrarSeccion('seccionMovimientos')" class="w-full text-left px-3 py-2.5 font-medium text-gray-600 hover:bg-gray-50 rounded-lg cursor-pointer">🔄 Historial Movimientos</button>
+            
+            <div id="menuAdmin" class="pt-4 border-t border-gray-100 space-y-2">
+                <p class="text-xs font-bold text-red-500 px-3 uppercase tracking-wider mb-2">Módulos Administrativos</p>
+                <button onclick="mostrarSeccion('seccionCrearProducto')" class="w-full text-left px-3 py-2.5 font-medium text-gray-600 hover:bg-red-50 hover:text-red-600 rounded-lg cursor-pointer">➕ Crear Producto</button>
+                <button onclick="mostrarSeccion('seccionCrearUsuario')" class="w-full text-left px-3 py-2.5 font-medium text-gray-600 hover:bg-red-50 hover:text-red-600 rounded-lg cursor-pointer">👤 Crear Usuario</button>
+            </div>
+        </aside>
+
+        <main class="lg:col-span-3 space-y-6">
+            
+            <div id="seccionHome" class="subseccion space-y-6">
+                <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-xl font-bold text-[#1E293B] mb-4">📥 Registrar Movimiento de Inventario</h2>
+                    <form onsubmit="event.preventDefault(); alertaBasica('Movimiento registrado (Simulación)');" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Producto</label>
+                            <select class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg text-sm">
+                                <option>Cable Encofrado de Red Cat6</option>
+                                <option>Caja de Conectores RJ45</option>
+                                <option>Router Inalámbrico Industrial</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Tipo Transacción</label>
+                            <select class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg text-sm">
+                                <option>Entrada (+)</option>
+                                <option>Salida (-)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Cantidad</label>
+                            <input type="number" required class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg text-sm" placeholder="Ej: 10">
+                        </div>
+                        <div class="md:col-span-3 mt-2 flex justify-end">
+                            <button type="submit" class="w-full md:w-48 p-3 bg-[#00A8FF] hover:bg-[#0096E0] text-white font-bold rounded-lg text-sm cursor-pointer">PROCESAR REGISTRO</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
+            <div id="seccionInventario" class="subseccion hidden space-y-6">
+                <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-xl font-bold text-[#1E293B] pb-4 border-b border-gray-100">📋 Listado Existencias de Inventario</h2>
+                    <div class="overflow-x-auto mt-4">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 text-gray-500 text-xs font-bold uppercase border-b border-gray-200">
+                                    <th class="p-4">ID</th>
+                                    <th class="p-4">Descripción del Artículo</th>
+                                    <th class="p-4">Stock Mínimo</th>
+                                    <th class="p-4">Stock Actual</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm divide-y divide-gray-100">
+                                <tr>
+                                    <td class="p-4 font-mono text-xs">PROD-001</td>
+                                    <td class="p-4 font-semibold">Cable Encofrado de Red Cat6</td>
+                                    <td class="p-4 text-red-600 font-medium">50 metros</td>
+                                    <td class="p-4 font-bold">450 metros</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-mono text-xs">PROD-002</td>
+                                    <td class="p-4 font-semibold">Caja de Conectores RJ45</td>
+                                    <td class="p-4 text-red-600 font-medium">50 cajas</td>
+                                    <td class="p-4 font-bold">120 cajas</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-mono text-xs">PROD-003</td>
+                                    <td class="p-4 font-semibold">Router Inalámbrico Industrial</td>
+                                    <td class="p-4 text-red-600 font-medium">5 unidades</td>
+                                    <td class="p-4 font-bold text-red-600 bg-red-50 rounded">2 unidades</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div id="seccionMovimientos" class="subseccion hidden space-y-6">
+                <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-xl font-bold text-[#1E293B] pb-4 border-b border-gray-100">🔄 Historial de Movimientos</h2>
+                    <p class="text-sm text-gray-500 mt-4">Muestra el log de transacciones previas registradas en NEXTRACK.</p>
+                </section>
+            </div>
+
+            <div id="seccionCrearProducto" class="subseccion hidden space-y-6">
+                <section class="bg-white rounded-xl shadow-sm border border-red-200 p-6">
+                    <h2 class="text-xl font-bold text-red-600 pb-2 border-b border-gray-100">➕ Registrar Nuevo Artículo (Administrador)</h2>
+                    <form onsubmit="event.preventDefault(); alertaBasica('Producto Creado en Maquetación con su respectivo Stock Mínimo');" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Nombre del Producto</label>
+                            <input type="text" required class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg text-sm" placeholder="Ej: Switch Cisco de 24 Puertos">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Código ID</label>
+                            <input type="text" required class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg text-sm font-mono" placeholder="PROD-004">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Stock Mínimo (Alerta)</label>
+                                <input type="number" required min="0" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg text-sm" placeholder="Mínimo">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Stock Inicial</label>
+                                <input type="number" required min="0" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg text-sm" placeholder="Inicial">
+                            </div>
+                        </div>
+                        <div class="md:col-span-2 flex justify-end mt-2">
+                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-6 py-3 rounded-lg cursor-pointer">GUARDAR PRODUCTO</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
+            <div id="seccionCrearUsuario" class="subseccion hidden space-y-6">
+                <section class="bg-white rounded-xl shadow-sm border border-red-200 p-6">
+                    <h2 class="text-xl font-bold text-red-600 pb-2 border-b border-gray-100">👤 Registrar Nuevo Usuario (Administrador)</h2>
+                    <form onsubmit="event.preventDefault(); alertaBasica('Usuario Creado en Maquetación');" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Nombre Operario</label>
+                            <input type="text" required class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Rol</label>
+                            <select class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg text-sm">
+                                <option>Operario Local</option>
+                                <option>Administrador</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2 flex justify-end mt-2">
+                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-6 py-3 rounded-lg cursor-pointer">DAR DE ALTA</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const rol = params.get('rol') || 'operario';
+
+        window.onload = function() {
+            const txtRol = document.getElementById('rolVisual');
+            const menuAdmin = document.getElementById('menuAdmin');
+
+            if (rol === 'admin') {
+                txtRol.innerText = "Administrador";
+                txtRol.className = "text-red-500 font-bold";
+                menuAdmin.style.display = "block";
+            } else {
+                txtRol.innerText = "Operario Local";
+                txtRol.className = "text-[#00A8FF] font-bold";
+                menuAdmin.style.display = "none";
+            }
+        };
+
+        function mostrarSeccion(seccionId) {
+            document.querySelectorAll('.subseccion').forEach(div => {
+                div.classList.add('hidden');
+            });
+            document.getElementById(seccionId).classList.remove('hidden');
+        }
+
+        function alertaBasica(mensaje) {
+            alert("NEXTRACK (Maquetación):\n" + mensaje);
+        }
+    </script>
+</body>
+</html>
